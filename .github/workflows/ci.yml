@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build -c Release
+      - run: dotnet test -c Release --no-build
+      - name: Chaos run must balance
+        run: dotnet run -c Release --no-build --project src/Chaos -- --transfers 2000
+      - name: Sabotaged run must not balance
+        run: |
+          dotnet run -c Release --no-build --project src/Chaos -- --transfers 500 --sabotage true | tee sabotage.txt || true
+          grep -q "THE BOOKS DO NOT BALANCE" sabotage.txt
