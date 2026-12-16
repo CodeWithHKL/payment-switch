@@ -1,5 +1,7 @@
 # Payment Switch
 
+[![C#, .NET, SQLite and GitHub Actions](https://skillicons.dev/icons?i=cs,dotnet,sqlite,githubactions)](https://skillicons.dev)
+
 An instant payment switch in C# and .NET 10, similar in idea to DuitNow. It moves money between
 two simulated banks while the network drops, delays and duplicates messages and processes are
 killed at random. An independent audit then checks that every sen is accounted for.
