@@ -5,4 +5,7 @@
     <Project Path="src/Storage/Storage.csproj" />
     <Project Path="src/Switch/Switch.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PaymentSwitch.Tests/PaymentSwitch.Tests.csproj" />
+  </Folder>
 </Solution>
