@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Bank/Bank.csproj" />
+    <Project Path="src/Chaos/Chaos.csproj" />
     <Project Path="src/Storage/Storage.csproj" />
     <Project Path="src/Switch/Switch.csproj" />
   </Folder>

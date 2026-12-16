@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- Also copies Bank.dll and Switch.dll next to Chaos.dll, which launches them as separate processes. -->
+    <ProjectReference Include="../Bank/Bank.csproj" />
+    <ProjectReference Include="../Switch/Switch.csproj" />
+  </ItemGroup>
+
+</Project>
